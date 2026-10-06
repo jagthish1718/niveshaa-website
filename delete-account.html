@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Delete Your Account — Niveshaa</title>
+<meta name="description" content="How Niveshaa collects, uses and protects your data across lessons, Paper Trading, the AI Coach and payments." />
+<link rel="icon" href="assets/favicon.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --surface: #F7F8FC;
+    --surface-2: #EEF1FB;
+    --text: #12141C;
+    --text-muted: #5B6272;
+    --border: #E7E9F2;
+    --primary: #2E4BDE;
+    --primary-dark: #1F35A6;
+    --primary-tint: #EAEEFF;
+    --gold: #B8862A;
+    --gold-bg: #FBF1DA;
+    --teal: #0B8B87;
+    --teal-bg: #E2F7F6;
+    --purple: #6D28D9;
+    --purple-bg: #F1EAFE;
+    --success: #0F8A46;
+    --navy: #10162B;
+    --navy-2: #171F3B;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B0F1C;
+      --surface: #121729;
+      --surface-2: #1A2036;
+      --text: #EDEFF7;
+      --text-muted: #9AA3BE;
+      --border: #232B45;
+      --primary: #7E93FF;
+      --primary-dark: #B7C2FF;
+      --primary-tint: #1B2350;
+      --gold: #E8C468;
+      --gold-bg: #2A2410;
+      --teal: #35D6CE;
+      --teal-bg: #0E2A29;
+      --purple: #B39CFF;
+      --purple-bg: #241B3E;
+      --success: #3FD17E;
+      --navy: #05070F;
+      --navy-2: #0B0F1C;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0F1C;
+    --surface: #121729;
+    --surface-2: #1A2036;
+    --text: #EDEFF7;
+    --text-muted: #9AA3BE;
+    --border: #232B45;
+    --primary: #7E93FF;
+    --primary-dark: #B7C2FF;
+    --primary-tint: #1B2350;
+    --gold: #E8C468;
+    --gold-bg: #2A2410;
+    --teal: #35D6CE;
+    --teal-bg: #0E2A29;
+    --purple: #B39CFF;
+    --purple-bg: #241B3E;
+    --success: #3FD17E;
+    --navy: #05070F;
+    --navy-2: #0B0F1C;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: 'Sora', system-ui, sans-serif; text-wrap: balance; margin: 0; }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: 20px; }
+  section { padding-block: 76px; }
+  @media (max-width: 640px) { section { padding-block: 52px; } }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--primary);
+  }
+
+  /* ---------- nav ---------- */
+  header.nav {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-block: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Sora'; font-weight: 800; font-size: 19px; letter-spacing: -0.01em; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  nav.links { display: flex; align-items: center; gap: 28px; }
+  nav.links a { font-size: 14.5px; font-weight: 600; color: var(--text-muted); text-decoration: none; }
+  nav.links a:hover { color: var(--text); }
+  .btn {
+    font-family: 'Manrope'; font-weight: 700; font-size: 14.5px;
+    padding: 10px 18px; border-radius: 10px; border: none; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+  .menu-btn { display: none; background: none; border: none; padding: 6px; cursor: pointer; }
+  .menu-btn svg { stroke: var(--text); }
+  @media (max-width: 780px) {
+    nav.links { position: absolute; top: 100%; left: 0; right: 0; background: var(--bg);
+      border-bottom: 1px solid var(--border); flex-direction: column; align-items: stretch;
+      padding: 14px 20px 20px; gap: 4px; display: none; }
+    nav.links.open { display: flex; }
+    nav.links a { padding: 10px 4px; border-bottom: 1px solid var(--border); }
+    nav.links .btn { margin-top: 8px; align-self: flex-start; }
+    .menu-btn { display: block; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding-block: 56px 0; overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+  @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-art { order: -1; } }
+  .hero h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.06; letter-spacing: -0.02em; }
+  .hero h1 .accent { color: var(--primary); }
+  .hero p.lead { font-size: 17.5px; color: var(--text-muted); max-width: 46ch; margin-top: 18px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .badge-soon {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700; color: var(--text-muted);
+  }
+  .badge-soon svg { width: 16px; height: 16px; }
+  .hero-art { position: relative; display: flex; justify-content: center; }
+  .hero-art .glow {
+    position: absolute; inset: 0; margin: auto; width: 340px; height: 340px;
+    background: radial-gradient(circle, var(--primary-tint) 0%, transparent 72%);
+    filter: blur(6px); z-index: 0;
+  }
+  .hero-art img { position: relative; z-index: 1; width: min(320px, 70vw); filter: drop-shadow(0 20px 34px rgba(20,30,70,0.22)); }
+
+  /* ticker */
+  .ticker-wrap {
+    margin-top: 56px; background: var(--navy); overflow: hidden; border-block: 1px solid var(--navy-2);
+  }
+  .ticker { display: flex; gap: 40px; white-space: nowrap; padding-block: 12px; animation: scroll-left 38s linear infinite; width: max-content; }
+  @media (prefers-reduced-motion: reduce) { .ticker { animation: none; overflow-x: auto; } }
+  .ticker span { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #B9C1E8; display: inline-flex; gap: 8px; align-items: center; }
+  .ticker span b { color: #fff; font-weight: 600; }
+  .ticker .up { color: #4ADE80; }
+  @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ---------- stats ---------- */
+  .stats { padding-block: 44px; border-bottom: 1px solid var(--border); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 700px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat b { font-family: 'Sora'; font-size: 30px; display: block; letter-spacing: -0.01em; }
+  .stat span { font-size: 13.5px; color: var(--text-muted); font-weight: 600; }
+
+  /* ---------- section headers ---------- */
+  .sec-head { max-width: 620px; margin-bottom: 42px; }
+  .sec-head h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.015em; }
+  .sec-head p { color: var(--text-muted); margin-top: 12px; font-size: 16px; }
+
+  /* ---------- features ---------- */
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .feat-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .feat-grid { grid-template-columns: 1fr; } }
+  .feat-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .feat-icon {
+    width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+  }
+  .feat-icon svg { width: 21px; height: 21px; }
+  .feat-card h3 { font-size: 17px; }
+  .feat-card p { font-size: 14.5px; color: var(--text-muted); margin: 0; }
+
+  /* ---------- languages ---------- */
+  .lang-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .lang-chip {
+    display: flex; align-items: center; gap: 10px;
+    border: 1.5px solid var(--border); border-radius: 30px; padding: 10px 18px 10px 14px;
+    font-weight: 700; font-size: 14.5px;
+  }
+  .lang-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+  .lang-chip.soon { opacity: 0.6; }
+  .lang-chip.soon .dot { background: var(--text-muted); }
+  .lang-chip .native { color: var(--text-muted); font-weight: 500; }
+
+  /* ---------- pricing ---------- */
+  .price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 940px) { .price-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .price-grid { grid-template-columns: 1fr; } }
+  .price-card {
+    border: 1.5px solid var(--border); border-radius: 18px; padding: 26px 22px;
+    display: flex; flex-direction: column; background: var(--bg);
+    cursor: default; position: relative;
+  }
+  .price-card .in-app-tag {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+    font-family: 'IBM Plex Mono'; font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
+  }
+  .price-card.best { border-color: var(--primary); position: relative; background: var(--primary-tint); }
+  .price-card .plan-badge {
+    position: absolute; top: -12px; left: 22px; background: var(--primary); color: #fff;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+    padding: 5px 11px; border-radius: 20px;
+  }
+  .price-card .label { font-weight: 700; font-size: 15px; }
+  .price-card .duration { color: var(--text-muted); font-size: 13px; margin-top: 2px; }
+  .price-card .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 18px; }
+  .price-card .price-new { font-family: 'Sora'; font-size: 27px; font-weight: 800; }
+  .price-card .price-old { font-family: 'IBM Plex Mono'; font-size: 14px; color: var(--text-muted); text-decoration: line-through; }
+  .price-card .gst { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .price-card .save { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--success); }
+  .price-card .permonth { margin-top: auto; padding-top: 18px; font-family: 'IBM Plex Mono'; font-size: 12.5px; color: var(--text-muted); }
+  .price-note { margin-top: 22px; font-size: 13.5px; color: var(--text-muted); }
+  .price-note b { color: var(--text); }
+  .shared-feats { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto); gap: 10px 28px; }
+  @media (max-width: 560px) { .shared-feats { grid-template-columns: 1fr; } }
+  .shared-feats li { font-size: 14px; color: var(--text-muted); display: flex; gap: 9px; align-items: flex-start; }
+  .shared-feats svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 3px; color: var(--success); }
+
+  /* ---------- books ---------- */
+  .book-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 940px) { .book-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .book-grid { grid-template-columns: 1fr; } }
+  .book-card {
+    border-radius: 16px; padding: 22px; color: #fff; display: flex; flex-direction: column; gap: 6px;
+    min-height: 168px; justify-content: flex-end; position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .book-card .in-app-tag {
+    position: absolute; top: 14px; right: 14px;
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); color: #fff;
+    font-family: 'IBM Plex Mono'; font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
+    text-transform: uppercase; padding: 4px 9px; border-radius: 999px;
+  }
+  .book-card .book-lang { font-family: 'IBM Plex Mono'; font-size: 12px; opacity: 0.85; letter-spacing: 0.05em; text-transform: uppercase; }
+  .book-card .book-title { font-family: 'Sora'; font-weight: 700; font-size: 18px; margin-top: 4px; }
+  .book-card .book-price { margin-top: 10px; font-family: 'IBM Plex Mono'; font-weight: 600; font-size: 15px; }
+  .book-card.quiz { background: linear-gradient(135deg, #7C3AED, #4C1D95); }
+  .book-card.en { background: linear-gradient(135deg, #2E4BDE, #16226E); }
+  .book-card.ta { background: linear-gradient(135deg, #0B8B87, #084F4D); }
+  .book-card.hi { background: linear-gradient(135deg, #B8862A, #6E4E11); }
+  .books-note { margin-top: 22px; font-size: 13.5px; color: var(--text-muted); }
+
+  /* ---------- faq ---------- */
+  .faq { max-width: 760px; }
+  details.faq-item {
+    border-bottom: 1px solid var(--border); padding-block: 18px;
+  }
+  details.faq-item summary {
+    cursor: pointer; font-weight: 700; font-size: 16px; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary .chev { transition: transform 0.2s ease; flex-shrink: 0; }
+  details.faq-item[open] summary .chev { transform: rotate(45deg); }
+  details.faq-item p { color: var(--text-muted); margin: 12px 0 0; font-size: 14.5px; max-width: 62ch; }
+
+  /* ---------- disclaimer ---------- */
+  .disclaimer {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; font-size: 13px; color: var(--text-muted); display: flex; gap: 12px;
+  }
+  .disclaimer svg { flex-shrink: 0; width: 18px; height: 18px; margin-top: 1px; color: var(--gold); }
+
+  /* ---------- cta band ---------- */
+  .cta-band {
+    background: var(--navy); color: #fff; border-radius: 22px; padding: 52px 40px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .cta-band h2 { color: #fff; font-size: clamp(24px, 3vw, 32px); }
+  .cta-band p { color: #A9B0CF; max-width: 48ch; }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--border); padding-block: 40px; }
+  .footer-grid { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 28px; }
+  .footer-brand { display: flex; align-items: center; gap: 10px; font-family: 'Sora'; font-weight: 800; font-size: 17px; }
+  .footer-brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .footer-tag { color: var(--text-muted); font-size: 13.5px; margin-top: 8px; max-width: 34ch; }
+  .footer-cols { display: flex; gap: 56px; flex-wrap: wrap; }
+  .footer-col h4 { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 12px; }
+  .footer-col a { display: block; font-size: 14px; color: var(--text); text-decoration: none; margin-bottom: 9px; }
+  .footer-bottom { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--text-muted); }
+
+  /* ---------- legal pages ---------- */
+  .legal-hero { padding-block: 48px 8px; }
+  .legal-hero p.lead { font-size: 16px; color: var(--text-muted); max-width: 60ch; margin-top: 12px; }
+  .legal-updated { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; color: var(--text-muted); margin-top: 14px; }
+  .legal-content { max-width: 760px; }
+  .legal-content h2 { font-size: 20px; margin-top: 40px; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .legal-content h2:first-child { margin-top: 0; }
+  .legal-content p { color: var(--text-muted); font-size: 15px; margin: 0 0 14px; }
+  .legal-content ul { margin: 0 0 14px; padding-left: 20px; color: var(--text-muted); font-size: 15px; }
+  .legal-content li { margin-bottom: 8px; }
+  .legal-content li b, .legal-content p b { color: var(--text); }
+  .legal-content a { color: var(--primary); font-weight: 600; text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html#top" class="brand"><img src="assets/logo.png" alt="Niveshaa" />Niveshaa</a>
+    <nav class="links" id="navLinks">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#languages">Languages</a>
+      <a href="lessons.html">Lessons</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#books">Books</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#pricing" class="btn btn-primary">Get started</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="legal-hero">
+    <div class="wrap">
+      <span class="eyebrow">Legal</span>
+      <h1 style="font-size:clamp(28px,4vw,42px); letter-spacing:-0.02em;">Delete Your Account</h1>
+      <p class="lead">How to permanently delete your Niveshaa account and data.</p>
+      <p class="legal-updated">Last updated: 6 October 2026</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="wrap">
+      <div class="legal-content">
+
+<h2>Delete from the app (instant)</h2>
+<ol>
+<li>Open the Niveshaa app and sign in.</li>
+<li>Go to <b>Profile → Settings</b>.</li>
+<li>Tap <b>Delete my account</b> and confirm.</li>
+</ol>
+
+<h2>Delete by email</h2>
+<p>If you can't open the app, email <a href="mailto:jlmech7523@gmail.com?subject=Delete%20my%20Niveshaa%20account">jlmech7523@gmail.com</a> from your registered email address with the subject "Delete my Niveshaa account". We'll delete it within 7 days and confirm by email.</p>
+
+<h2>What gets deleted</h2>
+<ul>
+<li>Your account (email and password)</li>
+<li>Your membership status and purchased-book access</li>
+<li>Your quiz leaderboard name and score</li>
+<li>Lesson progress, paper trades and journal entries stored on your device (when you delete from the app)</li>
+</ul>
+
+<h2>What is kept</h2>
+<p>Payment records held by our payment providers (Razorpay, Google Play) are kept by them as required by law for tax and accounting purposes.</p>
+</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="assets/logo.png" alt="Niveshaa" />Niveshaa</div>
+        <p class="footer-tag">A stock market learning app for India, in the language you actually think in.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="index.html#features">Features</a>
+          <a href="lessons.html">Lessons</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#books">Books</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="index.html#faq">FAQ</a>
+          <a href="mailto:support@niveshaa.co.in">Support</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Refunds</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year"></span> Niveshaa. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { navLinks.classList.remove('open'); });
+    });
+  }
+</script>
+
+</body>
+</html>
